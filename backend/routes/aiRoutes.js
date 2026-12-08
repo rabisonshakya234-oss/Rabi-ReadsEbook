@@ -14,7 +14,7 @@ const limiter = rateLimit({
 });
 
 router.use(cors({ origin: process.env.CLIENT_URL || "*" }));
-router.use(express.json({ limit: "10kb" }));
+router.use(express.json({ limit: "20kb" }));
 router.post("/chat", limiter, aiController.chat);
 router.get("/history/:sessionId", aiController.history);
 
