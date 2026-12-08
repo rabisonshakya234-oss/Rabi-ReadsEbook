@@ -14,6 +14,7 @@ var downloadRoutes = require('./routes/downloadRoutes');
 var authorRoutes = require('./routes/authorRoutes');
 var contactRoutes = require('./routes/contactRoutes');
 var adminRoutes = require('./routes/adminRoutes');
+var aiRoutes = require('./routes/aiRoutes');
 var { notFound, errorHandler } = require('./utils/errorHandler');
 var { serveImages } = require('./utils/gridfs');
 
@@ -46,6 +47,7 @@ app.use('/api/downloads', downloadRoutes); // download history + library
 app.use('/api/authors', authorRoutes); // book authors
 app.use('/api/contact', contactRoutes); // Contact Us form + admin inbox
 app.use('/api/admin', adminRoutes); // dashboard + download statistics
+app.use('/api/ai', aiRoutes); // AI librarian
 
 // Unknown route
 app.use(notFound);
