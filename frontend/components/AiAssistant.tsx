@@ -53,6 +53,14 @@ export default function AiAssistant() {
     update([...next, { role: 'assistant', content: answer }]); setBusy(false);
   }
 
+  // Works on the typed text, else the last answer, else the open book.
+  function tool(label: string) {
+    const typed = text.trim();
+    const target = typed ? ` this text:\n${typed}` : msgs.length ? ' your last answer' : slug ? ' this book' : '';
+    if (target) send(label + target);
+    else update([{ role: 'assistant', content: 'Type or paste some text first.' }]);
+  }
+
   const chips = slug
     ? ['Summarise this book', 'Who would enjoy it?', 'Similar books']
     : ['Recommend a book', 'Something short to read', 'Classic mystery novels'];
@@ -74,8 +82,13 @@ export default function AiAssistant() {
               {chips.map(c => <button key={c} type="button" className="btn btn-sm btn-outline-primary" disabled={busy} onClick={() => send(c)}>{c}</button>)}
             </div>
           </div>
+          <div className="d-flex gap-1 px-2 py-1 border-top">
+            {([['Summarise', 'Summarise'], ['Paraphrase', 'Paraphrase'], ['Bullet points', 'Convert into bullet points']] as const).map(([name, label]) => (
+              <button key={name} type="button" className="btn btn-sm btn-outline-secondary flex-fill" disabled={busy} onClick={() => tool(label)}>{name}</button>
+            ))}
+          </div>
           <form className="card-footer d-flex gap-2" onSubmit={e => { e.preventDefault(); send(text); }}>
-            <input className="form-control form-control-sm" aria-label="Your question" placeholder="Type your question" maxLength={800} value={text} onChange={e => setText(e.target.value)} />
+            <textarea className="form-control form-control-sm" rows={2} aria-label="Your question" placeholder="Ask, or paste text" maxLength={4000} value={text} onChange={e => setText(e.target.value)} />
             <button className="btn btn-sm btn-primary" disabled={busy}>Send</button>
           </form>
         </div>
